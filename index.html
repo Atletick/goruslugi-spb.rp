@@ -71,9 +71,9 @@
             50% { transform: translateY(-10px); }
         }
 
-        @keyframes pulse {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(59, 159, 216, 0.4); }
-            50% { box-shadow: 0 0 0 8px rgba(59, 159, 216, 0); }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
         }
 
         .animate-up { animation: fadeInUp 0.5s ease forwards; }
@@ -101,10 +101,11 @@
             flex-wrap: wrap;
         }
 
+        /* Логотип с минималистичным гербом СПб */
         .logo {
             display: flex;
             align-items: center;
-            gap: 14px;
+            gap: 12px;
             cursor: pointer;
             transition: var(--transition);
         }
@@ -112,14 +113,15 @@
         .logo:hover { transform: scale(1.02); }
         
         .logo-emblem {
-            width: 48px;
-            height: 48px;
+            width: 44px;
+            height: 44px;
             background: var(--primary-gradient);
-            border-radius: 14px;
+            border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             box-shadow: var(--shadow);
+            position: relative;
         }
         
         .logo-emblem svg {
@@ -129,16 +131,13 @@
         }
         
         .logo-text .main {
-            font-size: 1.3rem;
-            font-weight: 800;
-            background: var(--primary-gradient);
-            background-clip: text;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-primary);
         }
         
         .logo-text .sub {
-            font-size: 0.65rem;
+            font-size: 0.6rem;
             color: var(--text-secondary);
         }
 
@@ -212,7 +211,7 @@
         .profile-card { background: var(--bg-card); border-radius: 24px; padding: 32px; box-shadow: var(--shadow); }
         .services-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 28px; }
 
-        /* Маскот Лиза */
+        /* Маскот Лиза - девочка в кружке */
         .mascot-container {
             position: fixed;
             bottom: 28px;
@@ -224,7 +223,7 @@
         .mascot {
             width: 90px;
             height: 90px;
-            background: var(--primary-gradient);
+            background: linear-gradient(135deg, #f5b7b1, #e8a2a0);
             border-radius: 50%;
             display: flex;
             flex-direction: column;
@@ -232,14 +231,82 @@
             justify-content: center;
             box-shadow: var(--shadow-hover);
             transition: var(--transition);
-            border: 3px solid rgba(255,255,255,0.3);
+            border: 3px solid rgba(255,255,255,0.5);
+            position: relative;
         }
         .mascot:hover { transform: scale(1.08); }
-        .mascot-eyes { display: flex; gap: 14px; margin-bottom: 6px; }
-        .mascot-eye { width: 8px; height: 8px; background: white; border-radius: 50%; animation: pulse 2s infinite; }
-        .mascot-mouth svg { width: 22px; height: 22px; fill: white; }
-        .mascot-crown { position: absolute; top: -12px; }
-        .mascot-crown svg { width: 24px; height: 24px; fill: var(--spb-gold); }
+        
+        .mascot-hair {
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 25px;
+            background: #8b5a2b;
+            border-radius: 50% 50% 40% 40%;
+        }
+        
+        .mascot-face {
+            text-align: center;
+            margin-top: 10px;
+        }
+        
+        .mascot-eyes {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            margin-bottom: 6px;
+        }
+        
+        .mascot-eye {
+            width: 10px;
+            height: 10px;
+            background: #4a2a1a;
+            border-radius: 50%;
+            position: relative;
+        }
+        
+        .mascot-eye::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            top: 2px;
+            left: 2px;
+        }
+        
+        .mascot-mouth {
+            width: 20px;
+            height: 10px;
+            background: #d47b5c;
+            border-radius: 0 0 20px 20px;
+            margin: 0 auto;
+        }
+        
+        .mascot-bow {
+            position: absolute;
+            top: 5px;
+            right: -5px;
+            width: 20px;
+            height: 20px;
+            background: #ff99cc;
+            border-radius: 50%;
+        }
+        
+        .mascot-bow::before {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: #ff66aa;
+            border-radius: 50%;
+            top: 4px;
+            left: 4px;
+        }
+        
         .mascot-bubble {
             position: absolute;
             bottom: 100px;
@@ -273,7 +340,7 @@
         }
         .chat-window.open { display: flex; animation: fadeInScale 0.3s; }
         .chat-header {
-            background: var(--primary-gradient);
+            background: linear-gradient(135deg, #f5b7b1, #e8a2a0);
             color: white;
             padding: 16px 20px;
             display: flex;
@@ -332,7 +399,6 @@
             background-size: cover;
             background-position: center;
         }
-        .avatar-upload { display: none; }
 
         @media (max-width: 768px) {
             .container { padding: 0 20px; }
@@ -341,6 +407,10 @@
             .hero { padding: 32px 24px; }
             .hero h1 { font-size: 1.5rem; }
             .chat-window { width: 300px; right: 10px; bottom: 120px; }
+            .mascot { width: 70px; height: 70px; }
+            .mascot-hair { width: 30px; height: 18px; top: -5px; }
+            .mascot-eyes { gap: 12px; }
+            .mascot-eye { width: 7px; height: 7px; }
         }
     </style>
 </head>
@@ -348,7 +418,10 @@
     <!-- SVG Спрайт -->
     <div style="display: none;">
         <svg xmlns="http://www.w3.org/2000/svg">
-            <symbol id="logo-spb" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></symbol>
+            <symbol id="logo-spb" viewBox="0 0 24 24">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" fill="currentColor"/>
+                <path d="M12 8L8 10.5L12 13L16 10.5L12 8Z" fill="currentColor"/>
+            </symbol>
             <symbol id="icon-home" viewBox="0 0 24 24"><path d="M12 3L3 9l3 2.18V19h4v-4h4v4h4v-7.82L21 9l-9-6z"/></symbol>
             <symbol id="icon-services" viewBox="0 0 24 24"><path d="M4 6h16v2H4V6zm0 4h16v2H4v-2zm0 4h10v2H4v-2zm13 0h3v2h-3v-2zm-3-4h6v2h-6v-2z"/></symbol>
             <symbol id="icon-governor" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5-10-5-10 5z"/></symbol>
@@ -364,8 +437,6 @@
             <symbol id="icon-info" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></symbol>
             <symbol id="icon-theme-light" viewBox="0 0 24 24"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0 .39-.39.39-1.03 0-1.41l-1.06-1.06zm1.06-10.96c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.36c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/></symbol>
             <symbol id="icon-theme-dark" viewBox="0 0 24 24"><path d="M9.37 5.51c-.18.64-.27 1.31-.27 1.99 0 4.08 3.32 7.4 7.4 7.4.68 0 1.35-.09 1.99-.27C17.45 17.19 14.93 19 12 19c-3.86 0-7-3.14-7-7 0-2.93 1.81-5.45 4.37-6.49zM12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z"/></symbol>
-            <symbol id="icon-smile" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 4c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14c-2.33 0-4.31-1.46-5.11-3.5h10.22c-.8 2.04-2.78 3.5-5.11 3.5z"/></symbol>
-            <symbol id="icon-crown" viewBox="0 0 24 24"><path d="M12 2L15 8.5L21 9L16 13L18 19L12 15.5L6 19L8 13L3 9L9 8.5L12 2z"/></symbol>
             <symbol id="icon-send" viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></symbol>
         </svg>
     </div>
@@ -373,8 +444,13 @@
     <div class="header">
         <div class="nav-container">
             <div class="logo clickable" onclick="showPage('home')">
-                <div class="logo-emblem"><svg><use href="#logo-spb"/></svg></div>
-                <div class="logo-text"><div class="main">ГорУслуги СПб</div><div class="sub">Официальный портал</div></div>
+                <div class="logo-emblem">
+                    <svg><use href="#logo-spb"/></svg>
+                </div>
+                <div class="logo-text">
+                    <div class="main">ГорУслуги СПб</div>
+                    <div class="sub">Официальный портал</div>
+                </div>
             </div>
             <div class="nav-links">
                 <button class="nav-btn clickable" onclick="showPage('home')">Главная</button>
@@ -400,19 +476,25 @@
         </div>
     </div>
 
-    <!-- Маскот Лиза -->
+    <!-- Маскот Лиза - девочка в кружке -->
     <div class="mascot-container clickable" id="mascotTrigger">
         <div class="mascot">
-            <div class="mascot-crown"><svg><use href="#icon-crown"/></svg></div>
-            <div class="mascot-eyes"><div class="mascot-eye"></div><div class="mascot-eye"></div></div>
-            <div class="mascot-mouth"><svg><use href="#icon-smile"/></svg></div>
+            <div class="mascot-hair"></div>
+            <div class="mascot-bow"></div>
+            <div class="mascot-face">
+                <div class="mascot-eyes">
+                    <div class="mascot-eye"></div>
+                    <div class="mascot-eye"></div>
+                </div>
+                <div class="mascot-mouth"></div>
+            </div>
             <div class="mascot-bubble" id="mascotBubble">Здравствуйте! Я Лиза. Чем могу помочь?</div>
         </div>
     </div>
 
     <!-- Чат -->
     <div class="chat-window" id="chatWindow">
-        <div class="chat-header"><span>Помощник Лиза</span><button onclick="toggleChat()" style="background: none; border: none; color: white; font-size: 20px;">✕</button></div>
+        <div class="chat-header"><span>💬 Помощник Лиза</span><button onclick="toggleChat()" style="background: none; border: none; color: white; font-size: 20px;">✕</button></div>
         <div class="chat-messages" id="chatMessages"><div class="message bot"><div class="bubble">Здравствуйте! Я Лиза, ваш помощник. Задавайте любые вопросы!</div></div></div>
         <div class="chat-input-area">
             <input type="text" class="chat-input" id="chatInput" placeholder="Напишите сообщение...">
@@ -475,7 +557,6 @@
                     <div style="margin-bottom: 20px;"><strong>❓ Как зарегистрироваться?</strong><p>Нажмите кнопку "Регистрация", укажите IC ФИО, Discord никнейм и дату рождения.</p></div>
                     <div style="margin-bottom: 20px;"><strong>❓ Как получить услугу?</strong><p>Перейдите в раздел "Услуги", выберите нужную услугу и заполните форму заявки.</p></div>
                     <div style="margin-bottom: 20px;"><strong>❓ Как изменить данные профиля?</strong><p>В личном кабинете можно изменить аватарку, ФИО и Discord никнейм.</p></div>
-                    <div style="margin-bottom: 20px;"><strong>❓ Как отправить обращение губернатору?</strong><p>Перейдите в раздел "Приемная", заполните форму и отправьте обращение.</p></div>
                 </div>
             </div>
         </div>
@@ -513,10 +594,12 @@
     <input type="file" id="avatarUpload" accept="image/*" style="display: none;">
 
     <script>
+        // Данные
         let users = JSON.parse(localStorage.getItem('spb_users')) || {};
         let currentUser = null;
         let requests = JSON.parse(localStorage.getItem('service_requests')) || [];
         
+        // Услуги
         const servicesList = [
             { id: 1, category: "Здравоохранение", name: "Запись к врачу", icon: "icon-medical", desc: "Выберите поликлинику и специалиста", form: true, fields: ["Поликлиника", "Специалист", "Дата"] },
             { id: 2, category: "ЖКХ", name: "Показания счетчиков", icon: "icon-utility", desc: "Передача показаний воды, электричества", form: true, fields: ["ХВС", "ГВС", "Электричество"] },
@@ -535,9 +618,17 @@
         }
         
         function saveRequest(userId, userName, serviceName, formData) {
-            const request = { id: Date.now(), userId, userName, service: serviceName, date: new Date().toLocaleString(), data: formData };
+            const request = { 
+                id: Date.now(), 
+                userId, 
+                userName, 
+                service: serviceName, 
+                date: new Date().toLocaleString('ru-RU'), 
+                data: formData 
+            };
             requests.push(request);
             localStorage.setItem('service_requests', JSON.stringify(requests));
+            console.log('Заявка сохранена:', request);
             return request;
         }
         
@@ -575,46 +666,72 @@
         }
         
         function openServiceForm(serviceName) {
-            if (!currentUser) { showToast('Сначала войдите в аккаунт', true); return; }
+            if (!currentUser) { 
+                showToast('Сначала войдите в аккаунт', true); 
+                return; 
+            }
             const service = servicesList.find(s => s.name === serviceName);
             if (!service.form) {
                 saveRequest(currentUser.id, currentUser.fio, serviceName, {});
-                showToast(`Заявка на "${serviceName}" принята!`);
+                showToast(`✅ Заявка на "${serviceName}" принята!`);
                 return;
             }
             
-            let formHtml = `<h3 style="margin-bottom: 16px;">${serviceName}</h3>`;
+            let formHtml = `<h3 style="margin-bottom: 20px;">${serviceName}</h3>`;
             service.fields.forEach(f => {
-                formHtml += `<div style="margin-bottom: 14px;"><label>${f}</label><input type="text" id="field_${f.replace(/\s/g, '_')}" style="width: 100%; padding: 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-primary);"></div>`;
+                formHtml += `<div style="margin-bottom: 16px;">
+                    <label style="display: block; margin-bottom: 6px; font-weight: 500;">${f}</label>
+                    <input type="text" id="field_${f.replace(/\s/g, '_')}" placeholder="Введите ${f.toLowerCase()}" style="width: 100%; padding: 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg-primary); color: var(--text-primary);">
+                </div>`;
             });
-            formHtml += `<button class="btn btn-primary" onclick="submitRequest('${serviceName}')" style="width: 100%;">Отправить заявку</button>`;
+            formHtml += `<button class="btn btn-primary" onclick="submitServiceRequest('${serviceName}')" style="width: 100%; padding: 12px;">Отправить заявку</button>`;
             
             const modal = document.createElement('div');
+            modal.className = 'service-modal';
             modal.style.cssText = 'position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; z-index: 2000;';
-            modal.innerHTML = `<div style="background: var(--bg-card); border-radius: 24px; max-width: 480px; width: 90%; padding: 28px;"><span onclick="this.parentElement.parentElement.remove()" style="float: right; font-size: 24px; cursor: pointer;">✕</span>${formHtml}</div>`;
+            modal.innerHTML = `<div style="background: var(--bg-card); border-radius: 24px; max-width: 480px; width: 90%; padding: 28px; max-height: 90vh; overflow-y: auto;">
+                <span onclick="this.parentElement.parentElement.remove()" style="float: right; font-size: 24px; cursor: pointer;">✕</span>
+                ${formHtml}
+            </div>`;
             document.body.appendChild(modal);
         }
         
-        function submitRequest(serviceName) {
+        function submitServiceRequest(serviceName) {
             const formData = {};
-            document.querySelectorAll('#field_\\w+').forEach?.(inp => {});
-            const inputs = document.querySelectorAll('[id^="field_"]');
+            const modal = document.querySelector('.service-modal');
+            if (!modal) return;
+            
+            const inputs = modal.querySelectorAll('input');
             inputs.forEach(inp => {
                 const label = inp.previousElementSibling?.innerText || '';
-                if (label && inp.value) formData[label] = inp.value;
+                if (label && inp.value) {
+                    formData[label.replace('*', '').trim()] = inp.value;
+                }
             });
+            
+            if (Object.keys(formData).length === 0) {
+                showToast('Пожалуйста, заполните поля формы', true);
+                return;
+            }
+            
             saveRequest(currentUser.id, currentUser.fio, serviceName, formData);
-            showToast(`Заявка на "${serviceName}" принята!`);
-            document.querySelector('div[style*="position: fixed"]')?.remove();
+            showToast(`✅ Заявка на "${serviceName}" успешно отправлена!`);
+            modal.remove();
         }
         
         function sendGovAppeal() {
-            if (!currentUser) { showToast('Войдите в аккаунт', true); return; }
+            if (!currentUser) { 
+                showToast('Войдите в аккаунт', true); 
+                return; 
+            }
             const fio = document.getElementById('govFio')?.value;
             const contact = document.getElementById('govContact')?.value;
             const message = document.getElementById('govMsg')?.value;
-            if (!fio || !contact || !message) { showToast('Заполните все поля', true); return; }
-            showToast('Обращение направлено губернатору Санкт-Петербурга');
+            if (!fio || !contact || !message) { 
+                showToast('Заполните все поля', true); 
+                return; 
+            }
+            showToast('✅ Обращение направлено губернатору Санкт-Петербурга');
             document.getElementById('govFio').value = '';
             document.getElementById('govContact').value = '';
             document.getElementById('govMsg').value = '';
@@ -625,11 +742,17 @@
             const avatarUrl = currentUser.avatar || '';
             document.getElementById('profileContainer').innerHTML = `
                 <div style="display: flex; gap: 28px; flex-wrap: wrap; align-items: center; padding-bottom: 24px; border-bottom: 2px solid var(--border);">
-                    <div class="avatar-large" id="profileAvatar" style="${avatarUrl ? `background-image: url(${avatarUrl}); background-size: cover;` : ''}" onclick="document.getElementById('avatarUpload').click()">${!avatarUrl ? currentUser.fio?.charAt(0) || '👤' : ''}</div>
-                    <div><h2 id="profileFioDisplay">${currentUser.fio}</h2><div style="color: var(--text-secondary);" id="profileDiscordDisplay">${currentUser.discord}</div><div style="margin-top: 8px;"><button class="btn btn-outline" style="padding: 4px 16px; font-size: 0.8rem;" onclick="editProfile()">Редактировать профиль</button></div></div>
+                    <div class="avatar-large" id="profileAvatar" style="${avatarUrl ? `background-image: url(${avatarUrl}); background-size: cover;` : ''}" onclick="document.getElementById('avatarUpload').click()">${!avatarUrl ? (currentUser.fio?.charAt(0) || '👤') : ''}</div>
+                    <div>
+                        <h2 id="profileFioDisplay">${currentUser.fio}</h2>
+                        <div style="color: var(--text-secondary);" id="profileDiscordDisplay">${currentUser.discord}</div>
+                        <div style="margin-top: 8px;"><button class="btn btn-outline" style="padding: 4px 16px; font-size: 0.8rem;" onclick="editProfile()">Редактировать профиль</button></div>
+                    </div>
                 </div>
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 28px;">
-                    <div style="display: flex; align-items: center; gap: 14px; padding: 14px; background: var(--bg-primary); border-radius: 14px;"><div><label style="font-size: 0.75rem; color: var(--text-secondary);">Дата рождения</label><p>${currentUser.birth || 'Не указана'}</p></div></div>
+                    <div style="display: flex; align-items: center; gap: 14px; padding: 14px; background: var(--bg-primary); border-radius: 14px;">
+                        <div><label style="font-size: 0.75rem; color: var(--text-secondary);">Дата рождения</label><p>${currentUser.birth || 'Не указана'}</p></div>
+                    </div>
                 </div>
                 <button class="btn btn-outline" style="margin-top: 28px;" onclick="logout()">Выйти из аккаунта</button>
             `;
@@ -671,7 +794,6 @@
             }
         }
         
-        // Загрузка аватарки
         document.getElementById('avatarUpload').addEventListener('change', function(e) {
             if (e.target.files && e.target.files[0] && currentUser) {
                 const reader = new FileReader();
@@ -692,26 +814,22 @@
             const userRequests = requests.filter(r => r.userId === currentUser?.id);
             document.getElementById('requestsList').innerHTML = userRequests.length ? userRequests.map(r => `
                 <div style="background: var(--bg-primary); padding: 16px; border-radius: 16px; margin-bottom: 12px;">
-                    <strong>${r.service}</strong>
-                    <div style="font-size: 0.75rem; color: var(--text-secondary);">${r.date}</div>
+                    <strong>📋 ${r.service}</strong>
+                    <div style="font-size: 0.75rem; color: var(--text-secondary);">📅 ${r.date}</div>
                     <div style="margin-top: 8px;">${Object.entries(r.data).map(([k,v]) => `${k}: ${v}`).join(', ') || 'Без дополнительных данных'}</div>
                 </div>
-            `).join('') : '<div style="text-align: center; padding: 40px;">У вас пока нет заявок</div>';
+            `).join('') : '<div style="text-align: center; padding: 40px;">📭 У вас пока нет заявок</div>';
         }
         
         let authMode = 'register';
         function openAuthModal(mode) {
             authMode = mode;
-            document.getElementById('modalTitle').innerHTML = mode === 'register' ? 'Регистрация' : 'Вход';
+            document.getElementById('modalTitle').innerHTML = mode === 'register' ? '📝 Регистрация' : '🔑 Вход';
             document.getElementById('submitAuthBtn').innerHTML = mode === 'register' ? 'Зарегистрироваться' : 'Войти';
             document.getElementById('switchAuthBtn').innerHTML = mode === 'register' ? 'Уже есть аккаунт? Войти' : 'Нет аккаунта? Регистрация';
             document.getElementById('authModal').style.display = 'flex';
             document.getElementById('regFio').disabled = mode !== 'register';
             document.getElementById('regBirth').disabled = mode !== 'register';
-            if (mode === 'login') {
-                document.getElementById('regFio').value = '';
-                document.getElementById('regBirth').value = '';
-            }
         }
         
         function handleAuth() {
@@ -719,22 +837,28 @@
                 const fio = document.getElementById('regFio').value.trim();
                 const discord = document.getElementById('regDiscord').value.trim();
                 const birth = document.getElementById('regBirth').value;
-                if (!fio || !discord || !birth) { showToast('Заполните все поля', true); return; }
+                if (!fio || !discord || !birth) { 
+                    showToast('Заполните все поля', true); 
+                    return; 
+                }
                 const id = discord.toLowerCase();
-                if (users[id]) { showToast('Пользователь уже существует', true); return; }
+                if (users[id]) { 
+                    showToast('Пользователь уже существует', true); 
+                    return; 
+                }
                 const newUser = { id, fio, discord, birth, avatar: null };
                 users[id] = newUser;
                 localStorage.setItem('spb_users', JSON.stringify(users));
                 currentUser = newUser;
                 localStorage.setItem('spb_current', JSON.stringify(currentUser));
-                showToast(`Добро пожаловать, ${fio}!`);
+                showToast(`🎉 Добро пожаловать, ${fio}!`);
             } else {
                 const discord = document.getElementById('regDiscord').value.trim();
                 const user = users[discord.toLowerCase()];
                 if (user) {
                     currentUser = user;
                     localStorage.setItem('spb_current', JSON.stringify(currentUser));
-                    showToast(`С возвращением, ${user.fio}!`);
+                    showToast(`🔓 С возвращением, ${user.fio}!`);
                 } else {
                     showToast('Пользователь не найден', true);
                     return;
@@ -749,7 +873,7 @@
             currentUser = null;
             localStorage.removeItem('spb_current');
             updateUI();
-            showToast('Вы вышли из системы');
+            showToast('🚪 Вы вышли из системы');
             showPage('home');
         }
         
@@ -780,7 +904,9 @@
             }
         }
         
-        function toggleChat() { document.getElementById('chatWindow').classList.toggle('open'); }
+        function toggleChat() { 
+            document.getElementById('chatWindow').classList.toggle('open'); 
+        }
         
         function sendMessage() {
             const input = document.getElementById('chatInput');
@@ -797,25 +923,42 @@
             chatDiv.scrollTop = chatDiv.scrollHeight;
         }
         
-        function escapeHtml(text) { const d = document.createElement('div'); d.textContent = text; return d.innerHTML; }
+        function escapeHtml(text) { 
+            const d = document.createElement('div'); 
+            d.textContent = text; 
+            return d.innerHTML; 
+        }
         
         function getLisaAnswer(question) {
             const q = question.toLowerCase();
-            const answers = {
-                'услуг': 'Доступны 6 категорий услуг: здравоохранение (запись к врачу), ЖКХ (показания счетчиков), транспорт (пополнение Подорожника), образование (запись в школу), культура (билеты в Эрмитаж), благоустройство (ремонт дорог). Перейдите в раздел "Услуги"!',
-                'регистр': 'Чтобы зарегистрироваться, нажмите кнопку "Регистрация" в правом верхнем углу. Укажите IC ФИО, Discord никнейм и IC дату рождения. После регистрации вы сможете получать услуги.',
-                'войти': 'Нажмите кнопку "Войти" и введите Discord никнейм, который использовали при регистрации.',
-                'профиль': 'В профиле можно изменить аватарку (нажмите на аватар), ФИО и Discord никнейм (кнопка "Редактировать профиль"). Все изменения сохраняются автоматически.',
-                'заявк': 'Все заявки на услуги сохраняются в разделе "Мои заявки". Там вы можете отслеживать историю обращений.',
-                'лиз': 'Я Лиза — виртуальный помощник портала "ГорУслуги СПб". Создана для помощи жителям Санкт-Петербурга. Могу рассказать об услугах, регистрации, профиле и заявках!',
-                'губернатор': 'Приемная губернатора находится в отдельном разделе. Там можно отправить официальное обращение по вопросам ЖКХ, транспорта, соцподдержки и другим темам.',
-                'спасиб': 'Всегда рада помочь! Обращайтесь, если будут вопросы. Хорошего дня!',
-                'привет': 'Здравствуйте! Я Лиза, ваш помощник. Чем могу быть полезна?'
-            };
-            for (let key in answers) {
-                if (q.includes(key)) return answers[key];
+            if (q.includes('услуг') || q.includes('какие услуги')) {
+                return '📋 На портале доступны 6 категорий услуг: 🏥 Здравоохранение (запись к врачу), 🏠 ЖКХ (показания счетчиков), 🚇 Транспорт (пополнение Подорожника), 📚 Образование (запись в школу), 🎨 Культура (билеты в Эрмитаж), 🌳 Благоустройство (ремонт дорог). Перейдите в раздел "Услуги"!';
             }
-            return 'Я Лиза, виртуальный помощник. Могу рассказать об услугах портала, регистрации, входе, редактировании профиля, заявках и приемной губернатора. Что именно вас интересует?';
+            if (q.includes('регистр') || q.includes('создать аккаунт')) {
+                return '📝 Чтобы зарегистрироваться, нажмите кнопку "Регистрация" в правом верхнем углу. Укажите IC ФИО, Discord никнейм и IC дату рождения. После регистрации вы сможете получать услуги и отправлять заявки!';
+            }
+            if (q.includes('войти') || q.includes('вход')) {
+                return '🔑 Нажмите кнопку "Войти" и введите Discord никнейм, который использовали при регистрации. Если забыли никнейм, обратитесь в поддержку.';
+            }
+            if (q.includes('профиль') || q.includes('изменить')) {
+                return '👤 В профиле можно: изменить аватарку (нажмите на аватар), изменить ФИО и Discord никнейм (кнопка "Редактировать профиль"). Все изменения сохраняются автоматически!';
+            }
+            if (q.includes('заявк') || q.includes('мои заявки')) {
+                return '📌 Все ваши заявки на услуги сохраняются в разделе "Мои заявки". Там вы можете отслеживать статус каждой заявки и историю обращений.';
+            }
+            if (q.includes('лиз') || q.includes('ты кто')) {
+                return '💖 Я Лиза — виртуальный помощник портала "ГорУслуги СПб". Создана для помощи жителям Санкт-Петербурга. Могу рассказать об услугах, регистрации, профиле и заявках! Чем могу помочь?';
+            }
+            if (q.includes('губернатор') || q.includes('приемная')) {
+                return '⚜ Приемная губернатора находится в отдельном разделе. Там можно отправить официальное обращение по вопросам ЖКХ, транспорта, соцподдержки, образования и другим темам.';
+            }
+            if (q.includes('спасиб') || q.includes('спасибо')) {
+                return '🤗 Всегда рада помочь! Обращайтесь, если будут вопросы. Хорошего дня!';
+            }
+            if (q.includes('привет') || q.includes('здравствуй')) {
+                return '✨ Здравствуйте! Я Лиза, ваш виртуальный помощник. Чем могу быть полезна?';
+            }
+            return '💫 Я Лиза, виртуальный помощник. Могу рассказать об услугах портала, регистрации, входе, редактировании профиля, заявках и приемной губернатора. Что именно вас интересует?';
         }
         
         let currentTheme = localStorage.getItem('theme') || 'light';
@@ -825,7 +968,10 @@
             const toggleIcon = document.querySelector('#themeToggle svg use');
             if (toggleIcon) toggleIcon.setAttribute('href', theme === 'light' ? '#icon-theme-light' : '#icon-theme-dark');
         }
-        function toggleTheme() { currentTheme = currentTheme === 'light' ? 'dark' : 'light'; setTheme(currentTheme); }
+        function toggleTheme() { 
+            currentTheme = currentTheme === 'light' ? 'dark' : 'light'; 
+            setTheme(currentTheme); 
+        }
         
         document.getElementById('loginBtn').onclick = () => openAuthModal('login');
         document.getElementById('registerBtn').onclick = () => openAuthModal('register');
@@ -838,21 +984,32 @@
         
         setInterval(() => {
             const bubble = document.getElementById('mascotBubble');
-            const messages = ['Здравствуйте! Я Лиза. Чем помочь?', 'Нужна помощь с услугами?', 'Приемная губернатора доступна', 'Все заявки сохраняются'];
+            const messages = [
+                '💖 Здравствуйте! Я Лиза. Чем помочь?',
+                '📋 Нужна помощь с услугами?',
+                '⚜ Приемная губернатора доступна',
+                '📌 Все заявки сохраняются в разделе "Мои заявки"',
+                '👤 Не забудьте заполнить профиль!'
+            ];
             bubble.textContent = messages[Math.floor(Math.random() * messages.length)];
             bubble.style.display = 'block';
-            setTimeout(() => { if (!document.getElementById('mascotTrigger').matches(':hover')) bubble.style.display = 'none'; }, 4000);
+            setTimeout(() => { 
+                if (!document.getElementById('mascotTrigger').matches(':hover')) bubble.style.display = 'none'; 
+            }, 4000);
         }, 15000);
         
         renderNews();
         setTheme(currentTheme);
         
         const savedUser = localStorage.getItem('spb_current');
-        if (savedUser) { currentUser = JSON.parse(savedUser); updateUI(); }
+        if (savedUser) { 
+            currentUser = JSON.parse(savedUser); 
+            updateUI(); 
+        }
         
         window.showPage = showPage;
         window.openServiceForm = openServiceForm;
-        window.submitRequest = submitRequest;
+        window.submitServiceRequest = submitServiceRequest;
         window.sendGovAppeal = sendGovAppeal;
         window.toggleChat = toggleChat;
         window.sendMessage = sendMessage;
@@ -860,9 +1017,3 @@
     </script>
 </body>
 </html>
-
-
-
-
-
-
